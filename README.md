@@ -32,7 +32,8 @@ Variabel lingkungan yang bisa dioverride di `.env` host sebelum `docker compose 
 | --- | --- | --- |
 | `APP_PORT` | `8000` | Port host untuk aplikasi |
 | `MYSQL_HOST_PORT` | `3307` | Port host untuk MySQL |
-| `DB_DATABASE` | `load_balancing_lab` | Nama database |
+| `DB_DATABASE` | `load_balancing_lab` | Nama database aplikasi |
+| `DB_TEST_DATABASE` | `load_balancing_lab_test` | Nama database khusus tes (dibuat otomatis saat init MySQL) |
 | `DB_USERNAME` / `DB_PASSWORD` | `laravel` / `laravel` | Kredensial aplikasi & MySQL |
 | `MYSQL_ROOT_PASSWORD` | `root` | Password root MySQL |
 
@@ -41,8 +42,8 @@ Variabel lingkungan yang bisa dioverride di `.env` host sebelum `docker compose 
 Perlu PHP 8.2+ (ekstensi `pdo_mysql`, `intl`, `zip`), Composer, Node.js 20+, dan MySQL.
 
 ```bash
-# Buat database sekali saja
-mysql -u root -e "CREATE DATABASE IF NOT EXISTS load_balancing_lab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+# Buat database aplikasi & database tes sekali saja
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS load_balancing_lab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE IF NOT EXISTS load_balancing_lab_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 cp .env.example .env   # sesuaikan DB_HOST/DB_USERNAME/DB_PASSWORD
 composer install
@@ -73,7 +74,7 @@ php artisan test
 npm run build
 ```
 
-Tes memakai SQLite in-memory (`phpunit.xml`) sehingga tidak memengaruhi database lokal/MySQL.
+Tes memakai **MySQL** pada database terpisah (`DB_TEST_DATABASE`, default `load_balancing_lab_test`) dengan host/kredensial yang diwarisi dari `.env`. `RefreshDatabase` menjalankan `migrate:fresh` hanya pada database tes, sehingga data dashboard di `DB_DATABASE` tidak tersentuh. Pastikan database tes sudah dibuat (lokal: perintah `CREATE DATABASE` di atas; Docker: dibuat otomatis oleh `docker/mysql-init/01-test-database.sh` saat volume MySQL pertama kali diinisialisasi).
 
 ## Struktur utama
 

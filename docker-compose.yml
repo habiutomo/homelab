@@ -20,6 +20,7 @@ services:
       DB_HOST: mysql
       DB_PORT: 3306
       DB_DATABASE: "${DB_DATABASE:-load_balancing_lab}"
+      DB_TEST_DATABASE: "${DB_TEST_DATABASE:-load_balancing_lab_test}"
       DB_USERNAME: "${DB_USERNAME:-laravel}"
       DB_PASSWORD: "${DB_PASSWORD:-laravel}"
       SESSION_DRIVER: file
@@ -39,10 +40,12 @@ services:
       MYSQL_USER: "${DB_USERNAME:-laravel}"
       MYSQL_PASSWORD: "${DB_PASSWORD:-laravel}"
       MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-root}"
+      DB_TEST_DATABASE: "${DB_TEST_DATABASE:-load_balancing_lab_test}"
     ports:
       - "${MYSQL_HOST_PORT:-3307}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h localhost --silent"]
       interval: 5s
