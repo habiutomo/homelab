@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Panduan Pengguna — Load Balancing Lab</title>
+  <style>
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #172722; font-size: 10pt; line-height: 1.55; }
+    h1, h2, h3, p, ul, ol, figure { margin-top: 0; }
+    h1 { font-size: 22pt; letter-spacing: -.6px; line-height: 1.2; }
+    h2 { font-size: 14pt; letter-spacing: -.3px; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #d9e9de; }
+    h3 { font-size: 11pt; margin: 14px 0 6px; color: #095d47; }
+    p { margin-bottom: 8px; color: #33453d; }
+    ul, ol { padding-left: 18px; margin-bottom: 10px; color: #33453d; }
+    li { margin-bottom: 5px; }
+    code, kbd, pre { font-family: Consolas, 'Courier New', monospace; }
+    code { background: #eef4f0; color: #095d47; padding: 1px 4px; border-radius: 4px; font-size: 9pt; }
+    pre { background: #102c23; color: #e4f8ec; padding: 10px 13px; border-radius: 8px; font-size: 8.6pt; line-height: 1.5; white-space: pre-wrap; margin: 8px 0 12px; }
+    pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+    .cover {
+      height: 267mm;
+      margin: -14mm -14mm 0;
+      padding: 30mm 20mm 18mm;
+      background: radial-gradient(circle at 85% 10%, rgba(38, 168, 113, .35), transparent 50%), linear-gradient(160deg, #123a2d, #081d17);
+      color: #f2fbf6;
+      display: flex; flex-direction: column;
+      page-break-after: always;
+    }
+    .cover .badge { display: inline-block; width: max-content; padding: 5px 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font: 600 8.5pt Consolas, monospace; letter-spacing: 1px; color: #8fe0b7; margin-bottom: 24px; }
+    .cover .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .cover .logo-mark { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #1c9a73, #0d6b52); display: grid; place-items: center; font-size: 24px; color: #e2fff2; }
+    .cover .logo-text { font-size: 15pt; font-weight: 800; }
+    .cover .logo-text small { display: block; font: 500 8pt Consolas, monospace; letter-spacing: 1.2px; color: #86a99b; margin-top: 2px; }
+    .cover h1 { color: #fff; font-size: 30pt; margin-bottom: 10px; }
+    .cover .lead { font-size: 12pt; color: #c3ded0; max-width: 140mm; line-height: 1.6; margin-bottom: 30px; }
+    .cover .meta { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cover .meta div { padding: 11px 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 9px; background: rgba(255,255,255,.05); }
+    .cover .meta small { display: block; font: 500 7.5pt Consolas, monospace; letter-spacing: 1px; color: #89b3a1; margin-bottom: 4px; }
+    .cover .meta b { font-size: 9.5pt; color: #eaf8f0; word-break: break-all; }
+    .toc { margin: 10px 0 6px; padding: 12px 16px; background: #f5faf7; border: 1px solid #dfe9e2; border-radius: 10px; }
+    .toc b { display: block; margin-bottom: 6px; color: #095d47; font-size: 10.5pt; }
+    .toc ol { margin: 0; columns: 2; column-gap: 16px; padding-left: 18px; }
+    .toc li { margin-bottom: 3px; font-size: 9pt; }
+    .section { page-break-inside: avoid; margin-bottom: 18px; }
+    .page-break { page-break-before: always; }
+    figure { margin: 10px 0 12px; text-align: center; break-inside: avoid; }
+    figure img { display: block; margin: 0 auto; max-width: 100%; max-height: 222mm; width: auto; height: auto; border: 1px solid #d9e4dc; border-radius: 8px; box-shadow: 0 4px 14px rgba(16,42,31,.08); }
+    figcaption { margin-top: 6px; font-size: 8.5pt; color: #6a7c72; }
+    .shot-row { display: flex; gap: 4mm; justify-content: center; break-inside: avoid; }
+    .shot-row figure { flex: 1; margin: 0; }
+    .shot-row img { max-height: 140mm; }
+    .shot-row figcaption { margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9pt; }
+    th, td { padding: 6px 9px; border: 1px solid #dfe8e1; text-align: left; vertical-align: top; }
+    th { background: #eef6f0; color: #0c5b46; font-weight: 700; }
+    td code { font-size: 8.5pt; }
+    .callout { padding: 9px 12px; border-left: 3px solid #0b7a5e; background: #f1f9f4; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 9.3pt; }
+    .callout.warn { border-left-color: #d8922b; background: #fdf7ea; }
+    .callout b { color: #095d47; }
+    .callout.warn b { color: #9c651c; }
+    .step { display: flex; gap: 10px; margin-bottom: 9px; align-items: flex-start; }
+    .step-num { width: 21px; height: 21px; flex: none; border-radius: 50%; background: #0b7a5e; color: #fff; font: 700 9pt Consolas, monospace; display: grid; place-items: center; }
+    .step p { margin: 1px 0 0; }
+    .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font: 600 8pt Consolas, monospace; background: #e6f4ec; color: #095d47; }
+    .pill.warn { background: #fdf4e5; color: #9c651c; }
+    .pill.danger { background: #fdeceb; color: #ab4139; }
+    footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #dfe8e1; color: #87968d; font-size: 8pt; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+
+<section class="cover">
+  <span class="badge">DOKUMENTASI · VERSI 1.0</span>
+  <div class="logo"><span class="logo-mark">⇄</span><span class="logo-text">switchboard<small>LOAD BALANCING LAB</small></span></div>
+  <h1>Panduan Pengguna</h1>
+  <p class="lead">Dashboard interaktif untuk mempelajari cara kerja load balancing pada level server (node dalam satu cluster) maupun level site (failover antar data center), lengkap dengan visualisasi topologi, bobot trafik, dan request trace.</p>
+  <div class="meta">
+    <div><small>APLIKASI</small><b>Load Balancing Lab · Laravel 12 + MySQL</b></div>
+    <div><small>TANGGAL</small><b>27 Desember 2026</b></div>
+    <div><small>LOKAL</small><b>http://localhost:8000</b></div>
+    <div><small>TUNNEL NGROK</small><b>https://antonetta-monosepalous-myrtie.ngrok-free.dev</b></div>
+  </div>
+</section>
+
+<div class="toc">
+  <b>Daftar Isi</b>
+  <ol>
+    <li>Ringkasan &amp; Konsep</li>
+    <li>Menjalankan Aplikasi</li>
+    <li>Kenalan dengan Tampilan</li>
+    <li>Simulasi Server Level</li>
+    <li>Simulasi Site Level</li>
+    <li>Mensimulasikan Kegagalan</li>
+    <li>Status, Statistik &amp; Request Trace</li>
+    <li>Tampilan Mobile</li>
+    <li>Referensi API</li>
+    <li>Tips &amp; Troubleshooting</li>
+  </ol>
+</div>
+
+<section class="section">
+  <h2>1. Ringkasan &amp; Konsep</h2>
+  <p>Aplikasi ini menyimulasikan dua lapisan load balancing:</p>
+  <ul>
+    <li><b>Server level</b> — satu load balancer lokal (HAProxy) membagi request ke node-node sehat di dalam <i>satu local cluster</i>. Cluster yang dituju bisa dipilih lewat dropdown <b>Local cluster</b>.</li>
+    <li><b>Site level</b> — global load balancer (DNS / Anycast) memilih data center sehat, lalu memilih node sehat di dalam data center tersebut. Jika satu site mati, trafik dialihkan ke site lain.</li>
+  </ul>
+  <p>Pemilihan memakai <b>weighted random</b>: site/node dengan bobot (<code>weight</code>) lebih besar memiliki peluang lebih tinggi. Target dengan <code>weight = 0</code> atau status offline tidak pernah dipilih. Status kesehatan dikendalikan manual lewat toggle untuk keperluan demo; aplikasi <b>tidak</b> melakukan health probe ke server sungguhan.</p>
+  <div class="callout"><b>Data awal (seed):</b> 3 site — Jakarta DC (JKT, weight 3), Surabaya DC (SBY, weight 2), Singapore DC (SG, weight 1) — masing-masing memiliki 2 node (<code>app-01</code>, <code>app-02</code>, weight 1).</div>
+</section>
+
+<section class="section">
+  <h2>2. Menjalankan Aplikasi</h2>
+  <h3>Opsi A — Docker Compose (disarankan)</h3>
+  <pre><code>docker compose up --build
+# buka http://localhost:8000</code></pre>
+  <p>Entrypoint otomatis menyiapkan <code>.env</code>, <code>APP_KEY</code>, migrasi, dan seed. MySQL exposes port host <code>3307</code>. Variabel seperti <code>APP_PORT</code>, <code>MYSQL_HOST_PORT</code>, <code>DB_DATABASE</code>, <code>DB_USERNAME</code>, dan <code>DB_PASSWORD</code> dapat dioverride lewat <code>.env</code>.</p>
+  <h3>Opsi B — Lokal (PHP + MySQL / XAMPP)</h3>
+  <pre><code>mysql -u root -e "CREATE DATABASE IF NOT EXISTS load_balancing_lab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+cp .env.example .env   # sesuaikan DB_HOST / DB_USERNAME / DB_PASSWORD
+composer install &amp;&amp; php artisan key:generate
+npm install &amp;&amp; npm run build
+php artisan migrate --seed
+php artisan serve</code></pre>
+  <h3>Akses lewat tunnel ngrok</h3>
+  <p>Tunnel ngrok diteruskan ke <code>http://localhost:8000</code>:</p>
+  <pre><code>ngrok http 8000 --url https://antonetta-monosepalous-myrtie.ngrok-free.dev</code></pre>
+  <div class="callout warn"><b>Catatan ngrok free:</b> kunjungan pertama dari browser menampilkan halaman peringatan “You are about to visit...”. Klik <b>Visit Site</b> untuk masuk ke dashboard. Jika tampilan terasa lama, tekan <b>Ctrl + F5</b> untuk melewati cache browser.</div>
+</section>
+
+<section class="section page-break">
+  <h2>3. Kenalan dengan Tampilan</h2>
+  <p>Berikut tampilan utama dalam mode <span class="pill">SERVER LEVEL</span> saat seluruh target sehat:</p>
+  <figure>
+    <img src="screenshots/01-overview-server.png" alt="Tampilan utama dashboard mode server level">
+    <figcaption>Gambar 1 — Dashboard lengkap: sidebar, status sistem, 4 kartu ringkasan, pemilih skenario, live topology, sites &amp; nodes, serta request trace.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Area</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sidebar</b></td><td>Navigasi cepat ke Overview, Simulator, Topology, dan Activity log; indikator “Simulation online”.</td></tr>
+      <tr><td><b>Status chip</b></td><td>Ringkasan kesehatan real-time: <span class="pill">All systems ready</span>, <span class="pill warn">N target offline</span>, atau <span class="pill danger">Traffic unavailable</span>.</td></tr>
+      <tr><td><b>4 kartu statistik</b></td><td>Active sites, Healthy nodes, total Routed requests (termasuk gagal), dan jumlah routing mode.</td></tr>
+      <tr><td><b>Mode tabs</b></td><td>Beralih antara <b>01 Server level</b> dan <b>02 Site level</b>; mengubah teks skenario, route line, dan diagram.</td></tr>
+      <tr><td><b>Route line</b></td><td>Alur singkat: CLIENT → LOAD BALANCER → tujuan (node/site sehat).</td></tr>
+      <tr><td><b>Live topology</b></td><td>Visualisasi alur trafik dengan konektor animasi, bobot, dan indikator sehat/offline.</td></tr>
+      <tr><td><b>Sites &amp; nodes</b></td><td>Daftar site beserta node-nya; setiap site/node memiliki toggle kesehatan.</td></tr>
+      <tr><td><b>Recent activity</b></td><td>Trace request terakhir (maks. 12 ditampilkan) dengan tombol <b>Bersihkan trace</b>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section page-break">
+  <h2>4. Simulasi Server Level</h2>
+  <div class="step"><span class="step-num">1</span><p>Pastikan tab <b>01 Server level</b> aktif (status <span class="pill">SINGLE SITE · ACTIVE-ACTIVE</span>).</p></div>
+  <div class="step"><span class="step-num">2</span><p>Pada <b>Local cluster</b>, pilih data center yang ingin diuji, misalnya <code>Jakarta DC (JKT)</code>. Diagram akan menampilkan node-node pada cluster tersebut.</p></div>
+  <div class="step"><span class="step-num">3</span><p>Klik <b>Kirim 1 request</b> (atau tekan <kbd>↵</kbd>) untuk satu request, atau <b>Kirim 10 request</b> untuk batch distribusi.</p></div>
+  <div class="step"><span class="step-num">4</span><p>Amati <b>Recent activity</b>: setiap baris menunjukkan node dan site yang terpilih beserta mode <code>server level</code>. Distribusi mengikuti bobot node (<code>W1</code>).</p></div>
+  <div class="callout"><b>Eksperimen:</b> matikan <code>app-01</code> di Jakarta (toggle di kartu site), lalu kirim 10 request. Semua request akan jatuh ke <code>app-02</code>. Jika kedua node dimatikan atau site Jakarta dimatikan, request berubah menjadi <b>No healthy target</b> (<code>unavailable</code>).</div>
+</section>
+
+<section class="section page-break">
+  <h2>5. Simulasi Site Level</h2>
+  <div class="step"><span class="step-num">1</span><p>Klik tab <b>02 Site level</b> (status <span class="pill">MULTI SITE · FAILOVER</span>). Dropdown local cluster otomatis tersembunyi.</p></div>
+  <div class="step"><span class="step-num">2</span><p>Diagram berubah menjadi <b>Global load balancer</b> yang menyambungkan ke ketiga site (JKT, SBY, SG) dengan konektor animasi dan jumlah node sehat per site.</p></div>
+  <div class="step"><span class="step-num">3</span><p>Kirim 1 atau 10 request. Global load balancer memilih site sehat berbobot: JKT (3), SBY (2), SG (1), lalu memilih node sehat di site tersebut.</p></div>
+  <figure>
+    <img src="screenshots/02-site-level.png" alt="Tampilan mode site level">
+    <figcaption>Gambar 2 — Mode site level: global load balancer, konektor fan-out, dan ringkasan node sehat per data center.</figcaption>
+  </figure>
+</section>
+
+<section class="section page-break">
+  <h2>6. Mensimulasikan Kegagalan (Failover)</h2>
+  <p>Contoh skenario: matikan <b>Jakarta DC</b> dan salah satu node di <b>Surabaya DC</b>.</p>
+  <div class="step"><span class="step-num">1</span><p>Pada kartu <b>Jakarta DC</b>, matikan toggle site (status berubah menjadi <span class="pill danger">Site offline</span>).</p></div>
+  <div class="step"><span class="step-num">2</span><p>Pada kartu <b>Surabaya DC</b>, matikan toggle <code>app-02</code> (baris node menjadi dicoret/redup).</p></div>
+  <div class="step"><span class="step-num">3</span><p>Status chip berubah menjadi <span class="pill warn">4 target offline</span> dan kartu statistik menampilkan jumlah site/node yang tidak tersedia.</p></div>
+  <div class="step"><span class="step-num">4</span><p>Kirim 10 request pada mode <b>Site level</b>: seluruh trafik otomatis dialihkan ke <code>SBY · app-01</code> dan <code>SG · app-01/app-02</code>. Tidak ada request yang masuk ke JKT.</p></div>
+  <figure>
+    <img src="screenshots/03-failover-demo.png" alt="Simulasi kegagalan site dan failover">
+    <figcaption>Gambar 3 — Kondisi degradasi: JKT offline, SBY app-02 offline, status chip “4 target offline”, dan diagram menandai site/site-column yang mati.</figcaption>
+  </figure>
+  <div class="callout"><b>Pulihkan:</b> nyalakan kembali toggle site JKT dan node <code>app-02</code> untuk kembali ke kondisi <span class="pill">All systems ready</span>.</div>
+</section>
+
+<section class="section page-break">
+  <h2>7. Status, Statistik &amp; Request Trace</h2>
+  <h3>Makna status chip</h3>
+  <table>
+    <thead><tr><th>Status</th><th>Kondisi</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">All systems ready</span></td><td>Semua site dan node sehat.</td></tr>
+      <tr><td><span class="pill warn">N target offline</span></td><td>Beberapa site/node mati, namun masih ada node sehat yang melayani trafik.</td></tr>
+      <tr><td><span class="pill danger">Traffic unavailable</span></td><td>Tidak ada node sehat tersedia; semua request menghasilkan <code>unavailable</code>.</td></tr>
+    </tbody>
+  </table>
+  <h3>Membaca request trace</h3>
+  <ul>
+    <li>Baris dengan ikon <b>↗</b> hijau berarti request berhasil diteruskan (<code>routed</code>); menampilkan nama node, kode site, mode, pesan, dan waktu.</li>
+    <li>Baris dengan ikon <b>!</b> merah berarti <code>unavailable</code> (tidak ada target sehat).</li>
+    <li>Angka pada <b>ROUTED REQUESTS</b> adalah total kumulatif seluruh request berhasil sejak trace terakhir dibersihkan; sub-teks menampilkan jumlah request gagal.</li>
+    <li>Dashboard melakukan <b>auto-refresh setiap 15 detik</b> saat tab browser aktif.</li>
+    <li>Tombol <b>Bersihkan trace</b> menghapus seluruh riwayat request di database tanpa mengubah status sites/nodes.</li>
+  </ul>
+</section>
+
+<section class="section page-break">
+  <h2>8. Tampilan Mobile</h2>
+  <p>Tata letak responsif: sidebar berubah menjadi header atas, kartu statistik 2 kolom, mode tabs dan site card bertumpuk, serta kontrol berukuran nyaman untuk sentuhan.</p>
+  <div class="shot-row">
+    <figure><img src="screenshots/04-mobile-1.png" alt="Mobile bagian atas"><figcaption>Bagian atas: header &amp; statistik</figcaption></figure>
+    <figure><img src="screenshots/04-mobile-2.png" alt="Mobile bagian tengah"><figcaption>Bagian tengah: skenario &amp; topologi</figcaption></figure>
+    <figure><img src="screenshots/04-mobile-3.png" alt="Mobile bagian bawah"><figcaption>Bagian bawah: sites &amp; trace</figcaption></figure>
+  </div>
+</section>
+
+<section class="section page-break">
+  <h2>9. Referensi API</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET</code></td><td><code>/api/dashboard?limit=12</code></td><td>Sites + nodes, <code>limit</code> event terakhir (1–100), dan <code>summary</code> (<code>routed</code>, <code>unavailable</code>, <code>total</code>).</td></tr>
+      <tr><td><code>POST</code></td><td><code>/api/simulate</code></td><td>Body <code>{mode: "server"|"site", count: 1..100, site_id?: int}</code>. <code>site_id</code> hanya untuk mode <code>server</code>.</td></tr>
+      <tr><td><code>PATCH</code></td><td><code>/api/targets/{site|node}/{id}/health</code></td><td>Body <code>{is_healthy: boolean}</code> untuk toggle status.</td></tr>
+      <tr><td><code>DELETE</code></td><td><code>/api/events</code></td><td>Menghapus seluruh request trace.</td></tr>
+      <tr><td><code>GET</code></td><td><code>/up</code></td><td>Health check aplikasi Laravel.</td></tr>
+    </tbody>
+  </table>
+  <h3>Contoh request</h3>
+  <pre><code>curl -X POST http://localhost:8000/api/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"mode":"site","count":10}'</code></pre>
+</section>
+
+<section class="section">
+  <h2>10. Tips &amp; Troubleshooting</h2>
+  <table>
+    <thead><tr><th>Masalah</th><th>Penanganan</th></tr></thead>
+    <tbody>
+      <tr><td>Tampilan di tunnel berbeda / tanpa CSS</td><td>Aplikasi mempercayai header <code>X-Forwarded-Proto</code> sehingga asset selalu dimuat lewat <code>https://</code>. Tekan <b>Ctrl + F5</b> atau buka tab incognito untuk membersihkan cache lama.</td></tr>
+      <tr><td>Halaman peringatan ngrok</td><td>Klik <b>Visit Site</b> pada interstitial ngrok free, atau kirim header <code>ngrok-skip-browser-warning: true</code> untuk pemanggilan API.</td></tr>
+      <tr><td><code>Vite manifest not found</code></td><td>Jalankan <code>npm install &amp;&amp; npm run build</code> (atau restart container Docker agar entrypoint menyiapkan asset).</td></tr>
+      <tr><td><code>Unknown database 'load_balancing_lab'</code></td><td>Buat database lalu jalankan <code>php artisan migrate --seed --force</code>.</td></tr>
+      <tr><td><code>docker compose</code> gagal</td><td>Pastikan Docker Desktop berjalan (<code>docker info</code>), lalu <code>docker compose up --build</code>.</td></tr>
+      <tr><td>Ingin menguji ulang dari awal</td><td>Klik <b>Bersihkan trace</b>, nyalakan kembali semua toggle, lalu jalankan simulasi.</td></tr>
+    </tbody>
+  </table>
+  <footer><span>Load Balancing Lab · Switchboard — Panduan Pengguna v1.0</span><span>Visualisasi konsep · bukan health check jaringan sungguhan</span></footer>
+</section>
+
+</body>
+</html>

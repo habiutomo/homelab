@@ -5,6 +5,7 @@
 /storage/*.key
 /.env
 /.phpunit.cache
+/.phpunit.result.cache
 /auth.json
 /npm-debug.log
 /yarn-error.log
